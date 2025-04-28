@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap');
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    /* font-family: "Exo 2", sans-serif; */
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.contents {
+    display: block;
+    width: 90%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* height: 80vh; */
+}
+
+/* Features Menu (Default - Desktop View) */
+.features {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 10px;
+    flex-wrap: wrap;
+    background-color: rgb(32, 32, 32);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    width: 90%;
+}
+
+/* Feature Buttons */
+.featureBtn {
+    flex: 1;
+    padding: 10px 20px;
+    background-color: rgb(32, 32, 32);
+    color: #2b83ff;
+    cursor: pointer;
+    border: none;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    /* transition: background-color 0.5s ease; */
+    border-radius: 10px;
+}
+
+/* Active State */
+.featureBtn.active {
+    background-color: #2b83ff;
+    color: white;
+}
+
+/* Hamburger Menu - Hidden by Default */
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    font-size: 30px;
+    background: none;
+    border: none;
+    margin-bottom: 10px;
+    /* Adds spacing */
+}
+
+.hamburger div {
+    width: 35px;
+    height: 4px;
+    background-color: white;
+    margin: 6px 0;
+    transition: 0.4s;
+}
+
+/* Show Menu When Clicked */
+.show-menu {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 1200px),
+screen and (max-width: 992px),
+screen and (max-width: 768px),
+screen and (max-width: 480px) {
+
+    .features {
+        flex-direction: column;
+        align-items: flex-start;
+        display: none;
+        /* Hide by default */
+        width: 100%;
+        background-color: black;
+        padding: 20px;
+        z-index: 1000;
+    }
+
+    .featureBtn {
+        width: 100%;
+        text-align: left;
+        padding: 15px;
+        font-size: 20px;
+        border-bottom: 1px solid white;
+    }
+
+    .hamburger {
+        display: block;
+        /* Make visible */
+        align-self: flex-start;
+        /* Align with menu */
+        margin-left: 40px;
+        margin-top: 10px;
+    }
+
+    .contents {
+        margin-top: 40px;
+        /* Adjusted for better spacing */
+        display: flex;
+        /* flex-direction: column; */
+    }
+}
+
+/* Show Menu When Clicked */
+.show-menu {
+    display: flex !important;
+}

@@ -1,0 +1,441 @@
+    /* *{ border: 2px solid red;} */
+    html, body {
+        overflow: hidden;
+    }
+    .container{
+        scroll-snap-type: y mandatory;
+        overflow-y: auto;
+        height: 100vh;
+        scrollbar-width: none; /* For Firefox */
+        -ms-overflow-style: none; /* For Internet Explorer and Edge */
+    }
+
+    .container::-webkit-scrollbar {
+        display: none;
+    }
+    
+    section {
+        width: 100vw;
+        height: 120vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        scroll-snap-align: start;
+    }
+    .page-header {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;            /* Full viewport height */
+        text-align: center;       /* Centers text within each element */
+        padding: 20px;
+        position: relative;
+      }
+    .page-header .subtext {
+        font-size: 26px;
+        color: #a0a0a0;
+        text-align: center;
+      }
+    .page-header h2 {
+        font-size: 80px;
+        margin: 0 0 10px 0;
+        color: white;
+        overflow: hidden;
+        text-align: center;
+    }
+    
+    .page-description {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: center;
+        background-color: transparent;
+        background-color: black;
+        /* position: relative; */
+        gap: 30px;
+        padding: 80px 45px;
+    }
+
+    .page-description-one{
+        padding: 20px 20px 30px;
+    }
+    .page-description p .small-header {
+        display: block;        
+        font-weight: bold;   
+        font-size: 35px;      
+        color: #2b63ff;
+        text-align: left;     
+        margin-bottom: 10px;       
+    }
+    .page-description p {
+        width: 100%;
+        font-size: 18px;
+        color: #555;
+        max-width: 100%;
+        background: rgba(33, 33, 33, 0.7);
+        color: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        text-align: left;
+    }
+    .page-header p:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .page-header h2 span {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: letterAppear 1s forwards;
+    }
+    
+    /* Feedback Section */
+    .feedback-section {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+    }
+
+    .feedback-container {
+        width: 100%;
+        max-width: 600px;
+        margin-top:100px;
+    }
+
+    .feedback-form {
+        background-color: #fff;
+        padding: 3rem;
+        border-radius: 24px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        height: 600px;
+    }
+
+    .feedback-form:hover {
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        transform: translateY(-5px);
+    }
+
+    .feedback-form h3 {
+        font-size: 50px;
+        margin-bottom: 20px;
+        margin-top: -20px;
+        text-align: center;
+        color: black;
+        color: #2b63ff;
+    }
+
+    .feedback-subtext {
+    text-align: center;
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        font-size:20px;
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: black;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #2b63ff;
+        box-shadow: 0 0 0 3px rgba(43, 99, 255, 0.2);
+        outline: none;
+    }
+
+    .form-group input:hover,
+    .form-group textarea:hover {
+        border-color: #4d7fff;
+    }
+
+    .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+        padding-bottom: 30px;
+    }
+
+    .form-group small {
+        display: block;
+        margin-top: 0.5rem;
+        color: #999;
+        font-size: 0.875rem;
+    }
+
+    .feedback-input-wrapper {
+        position: relative;
+        width: 100%;
+    }
+    
+    /* Word count styling */
+    #char-count.limit-near {
+        color: #e67e22; /* Orange for approaching limit */
+    }
+    
+    #char-count.limit-reached {
+        color: #e74c3c; /* Red for at/over limit */
+        font-weight: bold;
+    }
+    
+    #char-count {
+        position: absolute;
+        bottom: 10px;
+        right: 15px;
+        font-size: 0.8rem;
+        color: #888;
+        z-index: 1;
+        pointer-events: none;
+    }
+    
+    /* Submit button styling */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        border: none;
+    }
+    
+    .btn-primary {
+        background-color: #2b63ff;
+        color: white;
+        box-shadow: 0 4px 15px rgba(43, 99, 255, 0.3);
+    }
+    
+    .btn-primary:hover {
+        background-color: #1a52e5;
+        box-shadow: 0 6px 20px rgba(43, 99, 255, 0.4);
+        transform: translateY(-2px);
+        color: white;
+    }
+    
+    .btn-submit {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-submit .btn-icon {
+        transition: transform 0.3s ease;
+    }
+    
+    .btn-submit:hover .btn-icon {
+        transform: translateX(4px);
+    }
+    
+    
+    /*FAQ css*/
+    .faq-container {
+        width: 90vw;
+        margin: 0 auto;
+        padding: 10px;
+        margin-top: -60px;
+        height: 625px;
+        background-color: black;
+        border-radius: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    section#faq-section {
+        width: 100%;
+        padding: 2rem 0;
+        background-color: black;
+    }
+    
+    .faq {
+        width: 95vw;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 1rem;
+        background-color: #fff;
+        border-radius: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .faq-container h1 {
+        margin-bottom: 1rem;
+        font-size: 3rem;
+        color: #2b63ff;
+        margin-top: 10px;
+        margin-left: 10px;
+        text-align: center;
+    }
+        /* Each FAQ item */
+    details {
+        margin-bottom: 1rem;
+        width: 70%;
+        box-sizing: border-box;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background-color: #fff;
+        color: black;
+        margin-top: 18.5px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+        /* FAQ question (summary) */
+    summary {
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 16px;
+        position: relative;
+        list-style: none; /* removes default arrow */
+        outline: none;
+        padding-right: 30px; /* space for the inline SVG arrow */
+    }
+        /* Hide default marker (Chrome/Safari) */
+    summary::-webkit-details-marker {
+        display: none;
+    }
+        /* Inline SVG arrow styling */
+    summary svg {
+        width: 24px;
+        height: 24px;
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%) rotate(0deg);
+        transition: transform 0.2s ease;
+        stroke: #555;
+        stroke-width: 2;
+    }
+    details[open] summary svg {
+        transform: translateY(-50%) rotate(180deg);
+    }
+        /* FAQ answer text */
+    details p {
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+    }
+    
+    /* Responsive styling for smaller screens */
+    /* 1220px and below */
+    @media (max-width: 1220px) {
+        .feedback-container,
+        .section-content {
+            max-width: 90%;
+            padding: 2rem;
+        }
+    }
+
+    /* 992px and below (tablet landscape) */
+    @media (max-width: 992px) {
+        .feedback-form h3 {
+            font-size: 36px;
+        }
+
+        .feedback-form {
+            padding: 2rem;
+        }
+
+        .nav-links {
+            gap: 1.5rem;
+        }
+    }
+
+    /* 768px and below (tablet portrait) */
+    @media (max-width: 700px) {
+        body {
+            font-size: 14px;
+        }
+    
+        .page-header h2 {
+            font-size: 40px;
+        }
+    
+        .page-header .subtext {
+            font-size: 18px;
+        }
+    
+        .page-description p,
+        .page-description p .small-header {
+            font-size: 16px;
+        }
+    
+        .form-group label {
+            font-size: 16px;
+        }
+    
+        .feedback-form h3 {
+            font-size: 24px;
+        }
+    }
+    
+
+    /* 480px and below (mobile) */
+    @media (max-width: 480px) {
+        .feedback-form {
+            padding: 1rem;
+        }
+
+        .feedback-form h3 {
+            font-size: 24px;
+        }
+
+        .btn-submit {
+            font-size: 0.95rem;
+            padding: 0.65rem;
+        }
+
+        .form-group label {
+            font-size: 1rem;
+        }
+
+        #char-count {
+            font-size: 0.75rem;
+            bottom: 8px;
+            right: 10px;
+        }
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+        0% {opacity: 0;}
+        100% {opacity: 1;}
+    }
+    @keyframes slideIn {
+        0% {transform: translateX(-20px); opacity: 0;}
+        100% {transform: translateX(0); opacity: 1;}
+    }
+    @keyframes letterAppear {
+        0% {opacity: 0; transform: translateY(20px);}
+        100% {opacity: 1; transform: translateY(0);}
+    }

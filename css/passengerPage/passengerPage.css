@@ -1,0 +1,254 @@
+/* Basic styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* border: 2px solid red; */
+}
+
+.passenger {
+    max-width: 1320px;
+    margin: 0 auto;
+    position: relative;
+    /* Add this for proper positioning */
+}
+
+.navigation-user {
+    margin-top: 20px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.tabs {
+    background: #1E1E1E;
+    box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.1);
+    border-radius: 0.56rem;
+    padding: 13px;
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+label {
+    display: block;
+    height: 20px;
+    width: 320px;
+    font-size: 19px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 2;
+    font-weight: bold;
+}
+
+.glider {
+    position: absolute;
+    padding: 10px;
+    background: #2b83ff;
+    width: 320px;
+    height: 48px;
+    border-radius: 0.56rem;
+    transition: ease .3s;
+}
+
+/* Content sections */
+.content-section {
+    display: none;
+    border-radius: 10px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* Hover effects */
+input[type="radio"]:checked+label {
+    color: white;
+}
+
+label[for="upcomingrides"]:hover,
+label[for="availablerides"]:hover,
+label[for="tab3"]:hover,
+label[for="tab4"]:hover {
+    color: #2b83ff;
+}
+
+#upcomingrides:checked~.glider {
+    transform: translateX(-480px);
+    width: 350px;
+}
+
+#availablerides:checked~.glider {
+    transform: translateX(-160px);
+}
+
+#tab3:checked~.glider {
+    transform: translateX(160px);
+}
+
+#tab4:checked~.glider {
+    transform: translateX(480px);
+    width: 350px;
+}
+
+.tab-content {
+    color: white;
+}
+
+.hamburger {
+    display: none;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 1220px) {
+    .passenger {
+        max-width: 1220px;
+        padding: 0 20px;
+    }
+
+    label {
+        width: 300px;
+        font-size: 18px;
+    }
+
+    .glider {
+        width: 300px;
+    }
+}
+@media screen and (max-width: 1200px) {
+    .navigation-user {
+        display: none;
+        position: fixed;
+        top: 57px;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        gap: 2rem;
+        padding: 1rem 2rem;
+        height: 110vh;
+        background-color: #1e1e1e;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 999 !important;
+    }
+
+    .hamburger {
+        display: flex;
+        position: relative;
+        top: 10px;
+        left: 10px;
+        margin: 10px;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+        z-index: 1001 !important;
+        order: 3;
+    }
+
+    .hamburger .bar {
+        width: 25px;
+        height: 3px;
+        background-color: white; 
+        transition: 0.3s;
+    }
+
+    .hamburger.open div:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.open div:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.open div:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .navigation-user.show {
+        display: flex;
+    }
+
+    .tabs {
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: none;
+        margin-bottom: 100px;
+        gap: 2rem;
+    }
+
+    .tab-content {
+        margin-top: 20px;
+    }
+
+    .tabs label {
+        width: 100%;
+        font-size: 18px;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .tabs label.active,
+    .tabs input[type="radio"]:checked + label {
+        color: #2b83ff; 
+        font-weight: bold;
+      }
+
+    .glider {
+        display: none;
+    }
+
+    .no-scroll{
+        overflow: hidden;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .passenger {
+        max-width: 95%;
+    }
+
+    .content-section {
+        padding: 15px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .profilerow {
+        flex-direction: column;
+    }
+
+    .search-form .row {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .hamburger {
+        margin-left: 10px;
+    }
+
+    .mobile-menu .featureBtn {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .profile-card h2,
+    .content-section h2 {
+        font-size: 22px;
+    }
+}

@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: black;
+    background-size: cover;
+    background-position: center;
+}
+
+.admin-sidebar {
+    background: #1E1E1E;
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0; /* Changed from -250px to 0 to make it visible by default */
+    overflow-y: auto;
+    transition: 0.6s ease;
+    transition-property: left;
+    z-index: 1000;
+}
+
+.admin-sidebar::-webkit-scrollbar{
+    display: none;
+}
+
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top:32px;
+}
+
+header img {
+    width: 130px;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    color: #fff;
+    font-size: 30px;
+    right: 0;
+    margin: 20px 25px;
+    cursor: pointer;
+    display: none; /* Hide close button on desktop */
+}
+
+header h1 {
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    padding-bottom: 5px;
+    font-family: sans-serif;
+    color: #fff;
+    margin-right: 10px;
+}
+
+.menu {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.menu .item {
+    position: relative;
+    cursor: pointer;
+}
+
+.menu .item a {
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+    display: block;
+    padding: 5px 20px;
+    line-height: 60px;
+    transition: background-color 0.3s;
+}
+
+.menu .item a:hover{
+    color: #2b64ff;
+    font-weight: bold;
+}
+.menu .item a.active{
+    background-color: #2b64ff;
+    color: white;
+    font-weight: bold;
+}
+
+.item i {
+    margin-right: 15px;
+}
+
+.item a .dropdown {
+    position: absolute;
+    right: 0;
+    margin: 20px;
+    transition: 0.3s ease;
+}
+
+.item .sub-menu {
+    background-color: #262627;
+    display: none;
+}
+
+.menu-btn {
+    position: absolute;
+    color: #2b64ff;
+    font-size: 35px;
+    cursor: pointer;
+    margin-top: 0;
+    margin: 25px;
+    display: none;
+    visibility: visible; /* Override the visibility property */
+}
+
+.rotate {
+    transform: rotate(90deg);
+}
+
+.sub-menu a {
+    padding-left: 80px;
+}
+
+/* Main content area should have margin to accommodate the sidebar */
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    transition: margin-left 0.6s ease;
+}
+
+@media (max-width: 1220px) {
+    .admin-sidebar {
+        left: -220px; /* Hide sidebar on mobile */
+    }
+    header img {
+        width: 130px;
+    }
+
+    img{
+        align-items: center;
+    }
+    
+    .menu-btn {
+        display: block; /* Show hamburger menu on mobile */
+        margin-top: 0px;
+    }
+    
+    .close-btn {
+        display: block; /* Show close button on mobile */
+    }
+    
+    .admin-sidebar.active {
+        left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 992px) {
+    .admin-sidebar {
+        left: -220px; /* Hide sidebar on mobile */
+    }
+    header img {
+        width: 130px;
+    }
+
+    img{
+        align-items: center;
+    }
+    
+    .menu-btn {
+        display: block; /* Show hamburger menu on mobile */
+        margin-top: 0px;
+    }
+    
+    .close-btn {
+        display: block; /* Show close button on mobile */
+    }
+    
+    .admin-sidebar.active {
+        left: 0;
+        width: 100%;
+    }
+}
+@media (max-width: 768px) {
+    .admin-sidebar {
+        left: -220px; /* Hide sidebar on mobile */
+    }
+    header img {
+        width: 130px;
+    }
+
+    img{
+        align-items: center;
+    }
+    
+    .menu-btn {
+        display: block; /* Show hamburger menu on mobile */
+        margin-top: 0px;
+    }
+    
+    .close-btn {
+        display: block; /* Show close button on mobile */
+    }
+    
+    .admin-sidebar.active {
+        left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-sidebar {
+        left: -220px; /* Hide sidebar on mobile */
+    }
+    header img {
+        width: 130px;
+        margin: 35px 170px 20px;
+    }
+    
+    .menu-btn {
+        display: block; /* Show hamburger menu on mobile */
+        margin-top: 0px;
+    }
+    
+    .close-btn {
+        display: block; /* Show close button on mobile */
+    }
+    
+    .admin-sidebar.active {
+        left: 0;
+        width: 100%;
+    }
+}

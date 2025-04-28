@@ -1,0 +1,191 @@
+/* *{
+    border: 1px solid red;
+} */
+.popularRoutes-report-container{
+    margin-left: 16rem;
+    margin-top: 30px;
+    margin-right: 2.5rem;
+}
+.popularRoutes-report-container h2{
+    color: #2b83ff;
+    font-size: 25px;
+}
+.popularRoutes-report-container h3{
+    margin-top: 5px;
+    color: rgb(101, 103, 103);
+}
+
+.popularRoutes-report-form{
+    width: 100%;
+    margin-top: 20px;
+    color: white;
+    background-color: #1e1e1e;
+    padding: 12px 20px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+.popularRoutes-report-selection{
+    margin-top: 15px;
+    display: flex;
+    column-gap: 15px;
+}
+
+select, input {
+    padding: 7px 20px;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    background-color: #2C2C2C;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button{
+    margin-left: 10px;
+    background-color: #2b83ff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background-color: #1a6dd9;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9; /* Maintain a consistent aspect ratio */
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+#popularRoutesChart {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 600px; /* Optional: prevent chart from becoming too tall */
+}
+
+.summary-description{
+    background-color: #282727;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.summary-description h3{
+    color: white;
+    margin-bottom: 10px;
+}
+
+#summaryDes{
+    color: white;
+    font-size: 16px;
+    text-align: justify;
+    margin-bottom: 14px;
+}
+
+@media screen and (max-width: 768px) {
+    .popularRoutes-report-container {
+        width: 100%;
+        margin-left: 5rem;
+        padding-right: 3rem;
+    }
+
+    #popularRoutesChart {
+        width: 100% !important;
+        height: 100% !important;
+        }
+
+    #summaryDes{
+        color: white;
+        font-size: 14px;
+        text-align: justify;
+        margin-bottom: 14px;
+    }
+}
+@media screen and (max-width: 1220px) {
+    .popularRoutes-report-container {
+        width: 100%;
+        margin-left: 5rem;
+        padding-right: 3rem;
+    }
+
+    #popularRoutesChart {
+        width: 100% !important;
+        height: 100% !important;
+        }
+
+    #summaryDes{
+        color: white;
+        font-size: 14px;
+        text-align: justify;
+        margin-bottom: 14px;
+    }
+}
+@media screen and (max-width: 992px) {
+    .popularRoutes-report-container {
+        width: 100%;
+        margin-left: 5rem;
+        padding-right: 3rem;
+    }
+
+    #popularRoutesChart {
+        width: 100% !important;
+        height: 100% !important;
+        }
+
+    #summaryDes{
+        color: white;
+        font-size: 14px;
+        text-align: justify;
+        margin-bottom: 14px;
+    }
+}
+@media screen and (max-width: 768px) {
+    .popularRoutes-report-container {
+        width: 100%;
+        margin-left: 5rem;
+        padding-right: 3rem;
+    }
+
+    #popularRoutesChart {
+        width: 100% !important;
+        height: 100% !important;
+        }
+
+    #summaryDes{
+        color: white;
+        font-size: 14px;
+        text-align: justify;
+        margin-bottom: 14px;
+    }
+}
+@media screen and (max-width: 480px) {
+    .popularRoutes-report-container {
+        width: 100%;
+        margin-left: 5rem;
+        padding-right: 3rem;
+    }
+
+    #popularRoutesChart {
+        width: 100% !important;
+        height: 100% !important;
+        }
+
+    #summaryDes{
+        color: white;
+        font-size: 14px;
+        text-align: justify;
+        margin-bottom: 14px;
+    }
+}
